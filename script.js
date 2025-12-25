@@ -10,6 +10,7 @@ class PasswordGenerator {
         this.lengthValue = document.getElementById('lengthValue');
         this.strengthBar = document.getElementById('strengthBar');
         this.strengthText = document.getElementById('strengthText');
+        this.lastGeneratedPassword = '';
         
         this.uppercaseCheckbox = document.getElementById('uppercase');
         this.lowercaseCheckbox = document.getElementById('lowercase');
@@ -76,6 +77,11 @@ class PasswordGenerator {
         
         password = this.ensureCharacterTypes(password, length);
         
+        if (this.lastGeneratedPassword === password) {
+            return this.generatePassword();
+        }
+        
+        this.lastGeneratedPassword = password;
         this.displayPassword(password);
         this.updateStrengthIndicator(password);
     }
@@ -300,6 +306,11 @@ class PasswordGenerator {
             password = password.substring(0, length);
         }
         
+        if (this.lastGeneratedPassword === password) {
+            return this.generateWordBasedPassword();
+        }
+        
+        this.lastGeneratedPassword = password;
         this.displayPassword(password);
         this.updateStrengthIndicator(password);
     }

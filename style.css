@@ -177,7 +177,7 @@ body {
     -webkit-appearance: none;
     appearance: none;
     height: 8px;
-    background: rgba(0,255,255,0.2);
+    background: #00ffff;
     outline: none;
     border: 1px solid #00ffff;
 }

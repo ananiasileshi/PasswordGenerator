@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PASSWORD GENERATOR 2025 - SECURE VAULT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #0a0a0c; color: #00ff41; font-family: 'Courier New', Courier, monospace; }
+        .glitch { text-shadow: 2px 0 #ff00c1, -2px 0 #00fff9; animation: glitch 2s infinite; }
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        .cyber-input { background: #0a0a0c; border: 1px solid #00ff41; color: #00ff41; }
+        .cyber-input:focus { border-color: #ff00c1; box-shadow: 0 0 10px rgba(255,0,193,0.3); outline: none; }
+        .cyber-checkbox { accent-color: #00ff41; }
+        .cyber-slider { background: #1a1a1c; }
+        .cyber-slider::-webkit-slider-thumb { background: #00ff41; border: 1px solid #ff00c1; }
+        .cyber-slider::-moz-range-thumb { background: #00ff41; border: 1px solid #ff00c1; }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4">
+
+    <div class="max-w-md w-full border-2 border-green-500 p-8 rounded-lg bg-black shadow-[0_0_20px_rgba(0,255,65,0.3)]">
+        <h1 class="text-3xl font-bold mb-6 text-center glitch uppercase tracking-tighter">Password Generator Terminal</h1>
+        
+        <div class="space-y-6">
+            <div class="p-4 bg-zinc-900 rounded border border-zinc-700">
+                <p class="text-xs text-zinc-400 mb-2 uppercase">Generated Password</p>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="passwordOutput" readonly placeholder="CLICK GENERATE" 
+                           class="cyber-input flex-1 p-3 rounded font-mono text-sm">
+                    <button id="copyBtn" class="bg-green-600 text-black font-black px-4 py-2 rounded hover:bg-green-400 transition-colors uppercase text-xs">
+                        COPY
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-4 bg-zinc-900 rounded border border-zinc-700">
+                <p class="text-xs text-zinc-400 mb-2 uppercase">Base Word (Optional)</p>
+                <input type="text" id="baseWord" placeholder="Enter word for custom password" 
+                       class="cyber-input w-full p-3 rounded font-mono text-sm mb-3">
+                <div class="flex gap-2">
+                    <button id="wordBasedBtn" class="flex-1 bg-purple-600 text-white font-black px-4 py-2 rounded hover:bg-purple-400 transition-colors uppercase text-xs">
+                        GENERATE FROM WORD
+                    </button>
+                    <button id="randomBtn" class="flex-1 bg-green-600 text-black font-black px-4 py-2 rounded hover:bg-green-400 transition-colors uppercase text-xs">
+                        RANDOM GENERATE
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-4 bg-zinc-900 rounded border border-zinc-700">
+                <p class="text-xs text-zinc-400 mb-4 uppercase">Configuration Parameters</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-xs text-zinc-400 uppercase">Password Length: <span id="lengthValue" class="text-green-400 font-bold">16</span></label>
+                        <input type="range" id="passwordLength" min="8" max="32" value="16" 
+                               class="cyber-slider w-full h-2 rounded-lg appearance-none cursor-pointer mt-2">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="uppercase" checked class="cyber-checkbox">
+                            <label for="uppercase" class="text-xs uppercase">UPPERCASE</label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="lowercase" checked class="cyber-checkbox">
+                            <label for="lowercase" class="text-xs uppercase">LOWERCASE</label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="numbers" checked class="cyber-checkbox">
+                            <label for="numbers" class="text-xs uppercase">NUMBERS</label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="symbols" checked class="cyber-checkbox">
+                            <label for="symbols" class="text-xs uppercase">SYMBOLS</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-zinc-900 rounded border border-zinc-700">
+                <p class="text-xs text-zinc-400 mb-2 uppercase">Security Analysis</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs uppercase">Strength Level:</span>
+                    <span id="strengthText" class="text-xs font-bold text-green-400">MEDIUM</span>
+                </div>
+                <div class="w-full bg-zinc-800 rounded-full h-2 mt-2">
+                    <div id="strengthBar" class="bg-gradient-to-r from-red-500 via-yellow-500 to-green-500 h-2 rounded-full transition-all duration-300" style="width: 50%"></div>
+                </div>
+            </div>
+
+            <button id="generateBtn" class="hidden w-full bg-green-600 text-black font-black py-3 rounded hover:bg-green-400 transition-colors uppercase">
+                Generate Password
+            </button>
+        </div>
+    </div>
+
+    <div class="mt-8 max-w-2xl text-center">
+        <p class="text-zinc-500 text-xs mb-4 uppercase tracking-widest">--- System Instructions ---</p>
+        <p class="text-zinc-300 text-sm">Configure your password parameters using the controls above.</p>
+        <p class="text-green-400 font-bold mt-2">QUICK COMMANDS:</p>
+        <code class="block bg-zinc-900 p-2 rounded text-xs mt-2 border border-zinc-700">
+            Ctrl+G: Generate New Password | Ctrl+C: Copy to Clipboard
+        </code>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
